@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="console-application">
+  <id>io.gitlab.DavidGriffith.minipro</id>
+	<developer_name>David Griffith</developer_name>
+  <name>minipro</name>
+  <summary>  An open source program for controlling the MiniPRO TL866xx series of chip programmers</summary>
+	<url type="homepage">https://gitlab.com/DavidGriffith/minipro</url>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <description>
+    <p>
+      An open source program for controlling XGecu&apos;s series of chip programmers.
+    </p>
+    <p>
+      This program exists because XGecu does not provide a program for use on Linux or other flavors of Unix. We who keep this project going prefer a simple, free, and open-source program that presents a command-line interface that allows for a GUI front-end if desired.
+    </p>
+  </description>
+  <icon type="stock">utilities-terminal</icon>
+  <categories>
+    <category>Utility</category>
+    <category>Electronics</category>
+  </categories>
+  <provides>
+    <binary>minipro</binary>
+  </provides>
+	<content_rating type="oars-1.1" />
+	<releases>
+		<release version="0.7.4" date="2025-08-02" />
+		<release version="0.7.3" date="2025-04-13" />
+		<release version="0.7.2" date="2024-09-22" />
+	</releases>
+</component>

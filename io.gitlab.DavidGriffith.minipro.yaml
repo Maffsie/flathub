@@ -1,0 +1,32 @@
+id: io.gitlab.DavidGriffith.minipro
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+command: minipro
+finish-args:
+  - --filesystem=host
+  - --usb=vnd:04d8+dev:e11c
+  - --usb=vnd:a446+dev:0a53
+  - --usb=vnd:a446+dev:1a86
+cleanup:
+  - '/include'
+  - '*.la'
+  - '/lib/pkgconfig'
+modules:
+  - shared-modules/libusb/libusb.json
+  - name: minipro
+    buildsystem: simple
+    sources:
+      - type: git
+        url: https://gitlab.com/DavidGriffith/minipro.git
+        commit: 3808aecb6a1dac9906a9691b93820ee1bd2b7a18
+    build-commands:
+      - make -j${FLATPAK_BUILDER_N_JOBS} PREFIX=/app
+      - make PREFIX=/app install
+  - name: metainfo
+    buildsystem: simple
+    sources:
+      - type: file
+        path: appstream-metainfo.xml
+    build-commands:
+      - install -Dm644 appstream-metainfo.xml /app/share/metainfo/${FLATPAK_ID}.appdata.xml
